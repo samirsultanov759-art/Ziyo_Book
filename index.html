@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="O‘zbek va jahon adabiyoti, tarixiy jildlar, dizayn monografiyalari hamda she’riyat to‘plamlari — ip tikilgan qattiq muqovada." />
+    <meta property="og:title" content="Ziyo_Book — Onlayn Kitob Do‘koni" />
+    <meta property="og:description" content="3D kitob javoni, ikki sahifali jonli mutolaa studiyasi, xatcho‘plar va tezkor yetkazib berish savati." />
+    <meta property="og:type" content="website"/>
+    <meta property="og:image" content="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Ziyo Book Onlayn Kitob Do‘koni va Nashriyot Uyi</title>
+  </head>
+  <body>
+    <div id="loader" class="book-preloader">
+      <div class="loader-curtain curtain-left"></div>
+      <div class="loader-curtain curtain-right"></div>
+      <div class="preloader-lines"></div>
+      <div class="preloader-card">
+        <svg viewBox="0 0 300 220" fill="none" class="preloader-svg" aria-hidden="true">
+          <circle cx="150" cy="110" r="96" stroke="rgba(196,138,50,0.16)" stroke-width="1.2" />
+          <circle id="loaderArc" cx="150" cy="110" r="96" stroke="#C48A32" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="603" stroke-dashoffset="603" transform="rotate(-90 150 110)" />
+          <circle cx="150" cy="110" r="82" stroke="rgba(196,138,50,0.28)" stroke-width="1.2" stroke-dasharray="5 7" class="orb-cw" />
+          <circle cx="150" cy="110" r="68" stroke="rgba(139,30,43,0.55)" stroke-width="1.4" stroke-dasharray="16 9" class="orb-ccw" />
+          <path d="M58 64c30-11 61-7 92 15 31-22 62-26 92-15v90c-30-11-61-7-92 15-31-22-62-26-92-15V64z" fill="rgba(35,30,27,0.85)" stroke="#FBF9F5" stroke-width="2.2" stroke-linejoin="round" class="draw-book" />
+          <path d="M68 72c26-8 52-5 82 14" stroke="rgba(196,138,50,0.55)" stroke-width="1.5" class="fan-left" />
+          <path d="M232 72c-26-8-52-5-82 14" stroke="rgba(196,138,50,0.55)" stroke-width="1.5" class="fan-right" />
+          <line x1="150" y1="79" x2="150" y2="169" stroke="#C48A32" stroke-width="2.4" />
+          <path d="M174 34h26v52l-13-10-13 10V34z" fill="#8B1E2B" stroke="#FBF9F5" stroke-width="1.6" class="ribbon-drop" />
+          <path d="M80 96h44M80 112h36M80 128h42M174 112h44M174 128h34" stroke="rgba(251,249,245,0.48)" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="150" cy="30" r="4" fill="#C48A32" class="nib-pulse" />
+        </svg>
+        <div class="font-display preloader-wordmark">Ziyo Book</div>
+        <p id="loaderStage" class="preloader-msg">01. Qo‘lyozma va shrift tanlanmoqda...</p>
+        <div class="loader-meter">
+          <div class="loader-rail"><div id="loaderBar" class="loader-fill"></div></div>
+          <span id="loaderPct" class="font-mono loader-pct">0%</span>
+        </div>
+        <button id="skipLoaderBtn" type="button" class="loader-skip-btn" onclick="var l=document.getElementById('loader');l.classList.add('is-done','hidden');document.body.style.overflow='';">Darhol kirish</button>
+      </div>
+    </div>
+
+    <div id="scrollTrack" class="scroll-progress"></div>
+
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a href="#bosh" class="brand-link">
+          <div class="top">
+          <svg viewBox="0 0 48 48" fill="none" class="brand-crest" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#171412" stroke="#C48A32" stroke-opacity="0.5" stroke-width="1.5" />
+            <path d="M10 15c4.5-1.5 9.5-.8 14 2.2 4.5-3 9.5-3.7 14-2.2v20c-4.5-1.5-9.5-.8-14 2.2-4.5-3-9.5-3.7-14-2.2V15z" stroke="#FBF9F5" stroke-width="1.8" stroke-linejoin="round" />
+            <line x1="24" y1="17" x2="24" y2="37" stroke="#C48A32" stroke-width="1.8" />
+            <path d="M29 10h7v14l-3.5-2.5L29 24V10z" fill="#8B1E2B" stroke="#FBF9F5" stroke-width="1.2" />
+          </svg>
+          </div>
+          <span class="font-display brand-text">Ziyo Book</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#">Bosh sahifa</a>
+          <a href="#javon">Kitob Javoni</a>
+          <a href="#katalog">Katalog</a>
+          <a href="#mutolaa">Ochiladigan Kitob</a>
+          <a href="#xatchop">Xatcho‘plar</a>
+        </nav>
+
+        <button id="openCartBtn" type="button" class="bag-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 9h14l-1.3 11H6.3L5 9z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/></svg>
+          <span>Savat</span>
+          <span id="cartBadge" class="font-mono bag-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="bosh" class="salon-stage">
+        <img src="images/book_hero_atelier_1796487134898.jpg" referrerpolicy="no-referrer" alt="Kitobxon mutolaa zali" class="salon-bg" />
+        <div class="salon-overlay"></div>
+        <div class="shell salon-inner">
+          <div class="salon-editorial">
+            <div class="salon-kicker">
+              <span>Mustaqil Nashriyot Atelyesi</span>
+              <span aria-hidden="true">·</span>
+              <span>Ip Tikilgan Qattiq Muqova</span>
+              <span aria-hidden="true">·</span>
+              <span class="font-mono">KITOB15 (-15%)</span>
+            </div>
+            <h1 class="font-display salon-title">Qog‘oz hidi, teran tafakkur va jonli mutolaa maskani.</h1>
+            <p class="salon-lead">
+              Har bir kitob javonda turish uchun emas, qayta-qayta varaqlash uchun nashr qilinadi. O‘ng tarafdagi jildlarni aylantiring, kayfiyatingizga mos asarni toping va ikki sahifali jonli studiyada o‘qib ko‘ring.
+            </p>
+            <div class="salon-cta-row">
+              <a href="#katalog" class="btn-gold">
+                <span>Katalogni ochish</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="#mutolaa" class="btn-glass">Ikki sahifali mutolaa</a>
+            </div>
+          </div>
+
+          <div class="hero-deck-wrap">
+            <div id="heroDeck" class="hero-deck"></div>
+            <div class="deck-caption-bar">
+              <div>
+                <span id="deckGenre" class="font-mono deck-meta">O‘zbek Nasri</span>
+                <h2 id="deckTitle" class="font-display deck-title">Samarqand Soylari</h2>
+              </div>
+              <div class="deck-controls">
+                <button id="deckPrevBtn" type="button" class="deck-arrow" aria-label="Oldingi kitob">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button id="deckNextBtn" type="button" class="deck-arrow" aria-label="Keyingi kitob">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+                <button id="deckBuyBtn" type="button" class="btn-burgundy" style="min-height:40px;padding:0 16px;font-size:13px;">Savatga</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="javon" class="sec-linen">
+        <div class="shell shelf-studio-grid">
+          <div class="mood-panel">
+            <p class="eyebrow-burgundy">01. Adabiy Kayfiyat Kompasi</p>
+            <h2 class="font-display sec-title">Bugun qanday mutolaa kayfiyatidasiz?</h2>
+            <p class="mood-desc">Kayfiyatni tanlang — tizim sizga ayni damga eng mos nashrni javondan sug‘urib chiqaradi.</p>
+            <div id="moodButtons" class="mood-grid"></div>
+            <div id="moodRecommendation" class="mood-result"></div>
+          </div>
+
+          <div class="shelf-stage">
+            <div class="shelf-head">
+              <span class="font-mono" style="font-size:12px;color:var(--muted);">Taktil 3D Kitob Javoni · Bosib tanlang</span>
+              <span class="font-mono" style="font-size:12px;color:var(--burgundy);" id="heroSavedCount">1 ta xatcho‘p</span>
+            </div>
+            <div id="shelfSpines" class="spine-rack"></div>
+            <div class="wooden-ledge"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="katalog" class="sec-paper">
+        <div class="shell">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow-burgundy">02. Kitoblar Katalogi</p>
+              <h2 class="font-display sec-title">Har bir jildning 3D muqovasi, qog‘oz cheti va jonli parchasi</h2>
+            </div>
+
+            <div class="catalog-tools">
+              <div id="genreTabs" class="tab-group"></div>
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+                <input id="bookSearchInput" type="text" placeholder="Kitob, muallif yoki ISBN..." />
+              </div>
+              <select id="bookSortSelect" class="vellum-select" aria-label="Saralash">
+                <option value="featured">Tavsiya bo‘yicha</option>
+                <option value="price-asc">Arzondan qimmatga</option>
+                <option value="price-desc">Qimmatdan arzonga</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="booksGrid" class="books-grid"></div>
+        </div>
+      </section>
+
+      <section id="mutolaa" class="sec-espresso">
+        <div class="shell">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow-gold">03. Ochiladigan Ikki Sahifali Kitob Studiyasi</p>
+              <h2 class="font-display sec-title" style="color:#FBF9F5;">Kitobni stol ustida ochib, haqiqiy sahifa burilishi bilan o‘qing</h2>
+            </div>
+
+            <div class="reader-toolbar">
+              <div class="font-size-bar">
+                <button type="button" class="fsize-btn active" data-rtheme="paper">Qog‘oz</button>
+                <button type="button" class="fsize-btn" data-rtheme="warm">Sham</button>
+                <button type="button" class="fsize-btn" data-rtheme="night">Tungi</button>
+              </div>
+              <div class="font-size-bar">
+                <button type="button" class="fsize-btn" data-fs="15">A-</button>
+                <button type="button" class="fsize-btn active" data-fs="17">A</button>
+                <button type="button" class="fsize-btn" data-fs="20">A+</button>
+              </div>
+              <button id="readTimerBtn" type="button" class="timer-pill-btn font-mono">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span id="readTimerVal">00:00 · Taymer</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="readerBookPicker" class="spread-tabs"></div>
+
+          <div id="readerSheet" class="open-book-spread theme-paper">
+            <div class="spread-page spread-left">
+              <div class="exlibris-top">
+                <svg viewBox="0 0 64 64" fill="none" class="exlibris-seal" aria-hidden="true">
+                  <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="4 3" />
+                  <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.2" />
+                  <path d="M21 24c3.6-1.2 7.4-.6 11 1.8 3.6-2.4 7.4-3 11-1.8v16c-3.6-1.2-7.4-.6-11 1.8-3.6-2.4-7.4-3-11-1.8V24z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                  <line x1="32" y1="25.8" x2="32" y2="41.8" stroke="#8B1E2B" stroke-width="1.6" />
+                </svg>
+                <div>
+                  <span id="sheetGenre" class="font-mono sheet-kicker"></span>
+                  <h3 id="sheetTitle" class="font-display sheet-title"></h3>
+                  <p id="sheetAuthor" class="sheet-author"></p>
+                </div>
+              </div>
+
+              <blockquote id="sheetQuote" class="quote-callout font-display"></blockquote>
+
+              <div class="spread-left-actions">
+                <button id="copyQuoteBtn" type="button" class="btn-vellum-outline" style="min-height:40px;font-size:13px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="width:15px;height:15px;margin-right:6px;"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Iqtibosni nusxalash
+                </button>
+                <button id="sheetAddBtn" type="button" class="btn-burgundy" style="min-height:40px;font-size:13px;">Ushbu jildni olish</button>
+              </div>
+
+              <div id="readerSpecsCard" class="spread-specs"></div>
+            </div>
+
+            <div class="spread-spine-gutter" aria-hidden="true"></div>
+
+            <article class="spread-page spread-right">
+              <div id="sheetExcerpt" class="sheet-prose"></div>
+              <div class="sheet-pager">
+                <button id="prevPageBtn" type="button" class="btn-vellum-outline" style="min-height:38px;padding:0 14px;font-size:13px;">Oldingi sahifa</button>
+                <span id="pageIndicator" class="font-mono" style="font-size:12px;">1 / 3-sahifa</span>
+                <button id="nextPageBtn" type="button" class="btn-vellum-outline" style="min-height:38px;padding:0 14px;font-size:13px;">Keyingi sahifa</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="xatchop" class="sec-linen">
+        <div class="shell">
+          <div class="sec-head">
+            <div>
+              <p class="eyebrow-burgundy">04. Shaxsiy Xatcho‘p Ro‘yxati</p>
+              <h2 class="font-display sec-title">Siz saqlagan kitoblar</h2>
+            </div>
+          </div>
+          <div id="bookmarksWrap" class="bookmarks-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="book-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div>
+            <a href="#bosh" class="brand-link">
+              <svg viewBox="0 0 48 48" fill="none" class="brand-crest" aria-hidden="true">
+                <rect x="2" y="2" width="44" height="44" rx="12" fill="#231E1B" stroke="#C48A32" stroke-opacity="0.5" stroke-width="1.5" />
+                <path d="M10 15c4.5-1.5 9.5-.8 14 2.2 4.5-3 9.5-3.7 14-2.2v20c-4.5-1.5-9.5-.8-14 2.2-4.5-3-9.5-3.7-14-2.2V15z" stroke="#FBF9F5" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="24" y1="17" x2="24" y2="37" stroke="#C48A32" stroke-width="1.8" />
+                <path d="M29 10h7v14l-3.5-2.5L29 24V10z" fill="#8B1E2B" stroke="#FBF9F5" stroke-width="1.2" />
+              </svg>
+              <span class="font-display brand-text" style="color:#FBF9F5;">Ziyo Book</span>
+            </a>
+            <p class="footer-note">Mustaqil nashriyot uyi · Ip tikilgan qattiq muqova va 90 g/m² Finlyandiya krem ofset qog‘ozidagi sara nashrlar.</p>
+          </div>
+
+          <div>
+            <h4 class="f-head">Bo‘limlar</h4>
+            <ul class="f-links">
+              <li><a href="#javon">3D Kitob Javoni</a></li>
+              <li><a href="#katalog">Kitoblar Katalogi</a></li>
+              <li><a href="#mutolaa">Ochiladigan Kitob</a></li>
+              <li><a href="#xatchop">Xatcho‘plar</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="f-head">Aloqa va Yetkazish</h4>
+            <div class="f-contact">
+              <p>Toshkent · Navoiy ko‘chasi 42</p>
+              <p class="font-mono">salom@kitobxon.uz</p>
+              <p class="font-mono">+998 71 230 19 19</p>
+              <p class="font-mono">300 000 so‘mdan yuqori bepul</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="f-copy">© 2026 KITOBXON Nashriyot Uyi.</p>
+          <div class="f-actions">
+            <button id="replayLoaderBtn" type="button" class="f-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Loadingni qayta ko‘rish</span>
+            </button>
+            <button id="scrollTopBtn" type="button" class="f-btn">
+              <span>Yuqoriga</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div id="cartDrawer" class="drawer-overlay hidden" role="dialog" aria-modal="true" aria-label="Kitoblar savati">
+      <aside class="drawer-panel">
+        <div class="drawer-head">
+          <div>
+            <h3 class="font-display" style="font-size:28px;line-height:1;">Kitoblar Savati</h3>
+            <p style="font-size:12px;color:var(--muted);">300 000 so‘mdan yuqori buyurtmalarga yetkazish bepul</p>
+          </div>
+          <button id="closeCartBtn" type="button" class="icon-close-btn" aria-label="Savatni yopish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <div id="shipBarBox" class="ship-progress-box">
+          <span id="shipBarLabel" class="font-mono"></span>
+          <div class="loader-rail" style="background:var(--linen);margin-top:6px;"><div id="shipBarFill" class="loader-fill"></div></div>
+        </div>
+
+        <div id="cartItemsWrap" class="drawer-body"></div>
+
+        <form id="checkoutForm" class="drawer-foot hidden">
+          <div class="promo-row">
+            <input id="promoInput" type="text" placeholder="Promo-kod: KITOB15" class="font-mono" />
+            <button id="applyPromoBtn" type="button" class="btn-vellum-outline" style="min-height:40px;padding:0 14px;">Qo‘llash</button>
+          </div>
+          <div id="cartTotalsBox" class="totals-box"></div>
+          <input id="ordName" type="text" required placeholder="Ism va familiyangiz" />
+          <input id="ordPhone" type="tel" required placeholder="+998 90 123 45 67" />
+          <input id="ordAddr" type="text" required placeholder="Yetkazib berish manzili" />
+          <button type="submit" class="btn-burgundy w-full">Buyurtmani tasdiqlash</button>
+        </form>
+      </aside>
+    </div>
+
+    <div id="toastMsg" class="toast-box hidden"></div>
+
+    <script defer src="main.js"></script>
+  </body>
+</html>
